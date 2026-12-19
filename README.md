@@ -44,4 +44,4 @@ cargo test
 
 - 只接收 `.xlsx`/`.xlsm`，`.xls` 需先另存为 `.xlsx`；
 - 预览只读首个工作簿的前 N 行，不计算公式；
-- 项目元数据保存在 `<项目目录>/.audit-toolbox/ledger.json`。
+- 项目元数据保存在 `<项目目录>/.audit-ledger/ledger.json`。

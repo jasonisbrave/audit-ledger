@@ -9,7 +9,8 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 const LEDGER_DIR: &str = "input/ledger";
-const META_REL: &str = ".audit-toolbox/ledger.json";
+const META_REL: &str = ".audit-ledger/ledger.json";
+const LEGACY_META_REL: &str = ".audit-toolbox/ledger.json";
 
 #[derive(Debug)]
 struct LedgerError {
@@ -102,7 +103,7 @@ fn meta_path(root: &Path) -> PathBuf {
 }
 
 fn read_meta(root: &Path) -> Value {
-    let path = meta_path(root);
+    let path = if meta_path(root).is_file() { meta_path(root) } else { root.join(LEGACY_META_REL) };
     let mut value = match fs::read_to_string(&path) {
         Ok(text) => serde_json::from_str::<Value>(&text).unwrap_or_else(|_| json!({"schema_version": 1, "files": []})),
         Err(_) => json!({"schema_version": 1, "files": []}),

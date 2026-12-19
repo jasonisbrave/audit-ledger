@@ -1,0 +1,21 @@
+[package]
+name = "audit-ledger"
+version = "0.1.0"
+edition = "2021"
+description = "看账：账套模版导入、状态与工作表预览（Rust CLI）"
+license = "MIT"
+
+[[bin]]
+name = "audit-ledger"
+path = "src/main.rs"
+
+[dependencies]
+calamine = { version = "0.40", features = ["dates"] }
+chrono = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3"
+rust_xlsxwriter = "0.90"
